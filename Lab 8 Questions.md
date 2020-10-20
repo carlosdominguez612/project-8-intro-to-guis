@@ -2,7 +2,7 @@
 
 For all programs: Your GUI does not need to follow any particular design. It should be logical and obvious how to use. I'm not grading you on style. But if you want to improve the appearance of your GUI above the default, go ahead. 
 
-If a variable name is specified for a component, you should use it. The tests expect you to use these names.
+If there is a variable name specified for a component, you should use it. The tests expect you to use these names.
 
 If you are not asked to show a dialog (e.g. a message dialog), don't show one. Your tests will hang or timeout because they are not expecting to need to dismiss the dialog(s).
 
@@ -79,12 +79,12 @@ You have been hired by a gardener to write a program to generate invoices. For t
 The gardener offers two services: mowing, and leaf raking.
 The price structure is based on the size of the garden. To keep it simple, gardens may be small, medium, or large.
 
-The prices for a small garden are mowing = $15 ; leaf raking = $12 
+The prices for a small garden are mowing = $15 and leaf raking = $12 
 
-The price for each service for a medium garden is 2x that of a small garden.  (So leaf raking in a medium garden is $24).
-The price for each service for a large garden is 3x that of a small garden.   (So leaf raking in a large garden is $36).
+The price for each service for a medium garden is 2x that of a small garden.  (So leaf raking in a medium garden is $24).   
+The price for each service for a large garden is 3x that of a small garden.  (So leaf raking in a large garden is $36). 
 
- The invoices need to have:
+The invoices need to have:
  
  * The customer name
  * Address
@@ -94,7 +94,6 @@ The price for each service for a large garden is 3x that of a small garden.   (S
  * The leaf raking charge
  * The total for all services
  * Contact information for the gardener
- 
  
 Build a GUI that allows the gardener to enter data about a customer and garden services performed. The program will generate a preview on an invoice. The gardener can review this invoice, and then save it to a file.  
 
@@ -110,7 +109,7 @@ JCheckBox mowingServiceCheckBox - if mowing was done. This has been created.
 JLabel mowingServiceCost - to display the total cost for mowing services.
 * **JCheckBox** - if leaf raking was done. You need to create this. Call it `leafRakingCheckBox`.
 * **JLabel** - to display the total cost for leaf raking services. Call it `leafRakingCost`.
-* **JLabel** displays the total cost of all services. You need to create this. Call it `invoiceTotal`
+* **JLabel** displays the total cost of all services. You need to create this. Call it `invoiceTotal`.
 * JButton, generateInvoicePreviewButton, to generate invoice preview. This has been created for you.
 
 
@@ -133,7 +132,7 @@ Totals should be displayed as numbers in the JLabels with 2 decimal places. You 
 
 Currencies in the invoice should be displayed to two decimal places with a $ symbol, for example, $14.00. 
 
-Dates in the invoice should be displayed as MM-dd-YYYY, for example, May 30 2017 would be "05-30-2017".  Look at `InvoiceWriter.createFileName` for an example of creating a formatted String from a date object.
+Dates in the invoice should be displayed as MM-dd-YYYY, for example, May 30, 2017 would be "05-30-2017".  Look at `InvoiceWriter.createFileName` for an example of creating a formatted String from a date object.
 
 On clicking the Invoice Preview button, use the methods in the `InvoiceGenerator` class to create a String, with the entire invoice. Display this in the JTextArea.  The user will be able to make edits to this text.
 
