@@ -340,7 +340,9 @@ public class GardenInvoiceTest {
         gui.invoicePreviewTextArea.setText("This is some example invoice text\n1234567\nMoo Baa Quack\n");
         
         gui.customerNameTextField.setText(exampleCustomerName);
-        
+
+        gui.customerAddressTextField.setText("1234 Hennepin Ave");
+
         gui.serviceDateSpinner.getModel().setValue(exampleServiceDate);
         
         String expectedFilename = InvoiceWriter.createFileName(exampleCustomerName, exampleServiceDate);
