@@ -28,9 +28,17 @@ public class FileUtils {
             
             String line;
             while ( (line = reader.readLine()) != null) {
-                
-                if (!line.equals(expectedContents[arrayCounter++])) {
-                    return false;
+
+                try {
+                    if (!line.equals(expectedContents[arrayCounter])) {
+                        System.err.printf("On line %d the file %s contained %s but was expected to contain %s",
+                                arrayCounter, file, line, expectedContents[arrayCounter]);
+                        return false;
+                    }
+
+                    arrayCounter++;
+                } catch (ArrayIndexOutOfBoundsException e) {
+                    System.err.printf("File %s has more lines than expected. Expected lines %d", file, expectedContents.length);
                 }
             }
             
