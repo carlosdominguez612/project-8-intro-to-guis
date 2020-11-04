@@ -11,6 +11,7 @@ import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 
 import static junit.framework.TestCase.assertEquals;
 import static junit.framework.TestCase.assertTrue;
@@ -19,7 +20,9 @@ import static test_utils.FileUtils.fileContentsSameAsString;
 
 
 public class GardenInvoiceTest {
-    
+
+    List<String> validZeroValues = List.of("0.00", "0.0", "$0.00", "$0.0");
+
     // Mock methods to override the behavior of dialogs. Otherwise test will hang waiting for click in dialog.
     private class GardenGuiWithNoDialogs extends GardenGUI {
         
@@ -89,9 +92,7 @@ public class GardenInvoiceTest {
             
             invoicePreview = gui.generateInvoicePreviewButton;
             saveInvoice = gui.saveInvoiceButton;
-            
-            
-            
+
             
         }  catch (NoSuchFieldException ne) {
             fail("Create the GUI components with the names and types given. Could not find " + ne.getMessage());
@@ -185,23 +186,34 @@ public class GardenInvoiceTest {
     @Test(timeout=3000)
     public void testZerosShownWhenNothingSelected() {
         
-        // Un-select all services. Totals should be zero
+        // Select and then un-select all services. Totals should be zero
         
+        leafCB.setSelected(true);
+        mowCB.setSelected(true);
+
         leafCB.setSelected(false);
         mowCB.setSelected(false);
-        
-        String msg = "When no services are selected, the total shown in invoiceTotal JLabel should be 0.00 or $0.00, with 2 decimal places.";
-        assertTrue(msg, invoiceTotal.getText().contains("0.00"));
+
+        String msg = "When no services are selected, the total shown in invoiceTotal JLabel should be 0.0 or 0.00 or $0.0 or $0.00";
+
+        assertTrue(msg, validZeroValues.contains(invoiceTotal.getText()));
         
         sizeCombo.setSelectedItem(GardenServiceData.gardenSizes[1]);
-        assertTrue(msg, invoiceTotal.getText().contains("0.00"));
-        
+        assertTrue(msg, validZeroValues.contains(invoiceTotal.getText()));
+
         sizeCombo.setSelectedItem(GardenServiceData.gardenSizes[0]);
-        assertTrue(msg, invoiceTotal.getText().contains("0.00"));
-        
+        assertTrue(msg, validZeroValues.contains(invoiceTotal.getText()));
+
         sizeCombo.setSelectedItem(GardenServiceData.gardenSizes[2]);
-        assertTrue(msg, invoiceTotal.getText().contains("0.00"));
-        
+        assertTrue(msg, validZeroValues.contains(invoiceTotal.getText()));
+
+        // Check the leaf and mow total - also should be zero
+
+        assertTrue("When leaf raking is not selected, the total shown in invoiceTotal JLabel should be 0.0 or 0.00 or $0.0 or $0.00",
+                validZeroValues.contains(leafTotal.getText()));
+
+        assertTrue("When mowing is not selected, the total shown in invoiceTotal JLabel should be 0.0 or 0.00 or $0.0 or $0.00",
+                validZeroValues.contains(mowTotal.getText()));
     }
     
     
@@ -220,7 +232,7 @@ public class GardenInvoiceTest {
         
         dateSpinner.getModel().setValue(new Date());
         
-        SimpleDateFormat format = new SimpleDateFormat("MM-dd-YYYY");
+        SimpleDateFormat format = new SimpleDateFormat("MM-dd-yyyy");
         String dateString = format.format(new Date());
         
         invoicePreview.doClick();
@@ -291,20 +303,22 @@ public class GardenInvoiceTest {
         
         
         cb.setSelected(false);
-        
+
+        String totalText;
+
         sizeCombo.getModel().setSelectedItem(GardenServiceData.gardenSizes[0]);  // small
-        assertTrue("When checkbox is not selected and size is small, total JLabel should read 0.00 ", total.getText().contains("0.00"));
+        totalText = total.getText();
+        assertTrue("When checkbox is not selected and size is small, total JLabel should read $0.00 or 0.00", validZeroValues.contains(totalText));
         
         sizeCombo.getModel().setSelectedItem(GardenServiceData.gardenSizes[1]);  // medium
-        assertTrue("When checkbox is not selected and size is medium, total JLabel should read 0.00 ", total.getText().contains("0.00"));
+        assertTrue("When checkbox is not selected and size is medium, total JLabel should read $0.00 or 0.00", validZeroValues.contains(totalText));
         
         sizeCombo.getModel().setSelectedItem(GardenServiceData.gardenSizes[2]);  // lg
-        assertTrue("When checkbox is not selected and size is large, total JLabel should read 0.00 ", total.getText().contains("0.00"));
-        
-        
-        
+        assertTrue("When checkbox is not selected and size is large, total JLabel should read $0.00 or 0.00", validZeroValues.contains(totalText));
+
     }
-    
+
+
     @Test(timeout = 3000)
     public void testInvoiceNotSavedIfNoInvoice() {
         
