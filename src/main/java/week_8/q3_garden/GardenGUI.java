@@ -1,8 +1,5 @@
 package week_8.q3_garden;
 
-import com.intellij.uiDesigner.core.GridConstraints;
-import com.intellij.uiDesigner.core.GridLayoutManager;
-
 import javax.swing.*;
 import javax.swing.text.DateFormatter;
 import java.awt.*;
@@ -12,6 +9,7 @@ import java.util.Date;
 /**
  * See the Lab 8 Questions.md file for the instructions.
  * Don't forget to add screenshots of your program's GUI running.
+ * Save the screenshots in the screenshots directory of this project.
  */
 
 public class GardenGUI extends JFrame {
@@ -30,6 +28,7 @@ public class GardenGUI extends JFrame {
 
 
     GardenGUI() {
+        setTitle("Garden Service Invoice");
         setContentPane(mainPanel);
         setPreferredSize(new Dimension(1000, 600));
         pack();
@@ -75,6 +74,5 @@ public class GardenGUI extends JFrame {
         serviceDateSpinner.setEditor(editor);
 
     }
-
 
 }

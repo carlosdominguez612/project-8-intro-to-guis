@@ -8,15 +8,16 @@ If you are not asked to show a dialog (e.g. a message dialog), don't show one. Y
 
 For the last question, you do need to show dialogs. See instructions for how to do that. 
 
-To take a screenshot on a Mac: Command+Shift+4 lets you select an area of screen on a Mac. Select an area, and the screenshot will be saved your desktop. 
-Screenshots on Windows: use Window's Snipping Tool.
+To take a screenshot on a Mac: Command + Shift + 4 lets you select an area of screen on a Mac. Select an area, and the screenshot will be saved your desktop. 
+Screenshots on Windows: Press Windows Key + Shift + S to take a screenshot. Or use Window's Snipping Tool.
 
 
 ### Problem 1: Blood Donor Eligibility
 
-To donate blood in the US, a donor must be at least 17, and weigh at least 110lbs. (You must also meet various other requirements, which we will ignore for this program).
-gs
-Add these components to DonorGUI.form. Ensure that you use these names.
+To donate blood in the US, a donor must be at least 17, and weigh at least 110lbs. 
+(You must also meet various other requirements, which we will ignore for this program).
+
+Add these components to DonorGUI.form. **Ensure that you use these exact names**.
  
 * JButton `checkEligibilityButton`        User will click this to check eligibility   
 * JTextField `weightTextField`            For the user's weight, in pounds  
@@ -103,7 +104,7 @@ A JPanel dataEntryPanel, containing the following components:
 
 * JTextField, customerNameTextField. This has been created for you.
 * JTextField, customerAddressTextField. This has been created for you.
-* JSpinner, serviceDateSpinner, to select date the garden service was done. This has been created and configured for you
+* JSpinner, serviceDateSpinner, to select date the garden service was done. This has been created and configured for you.
 * **JComboBox** to select small, medium, large. Populate this from GardenServiceData's `size` array. Call it `gardenSizeComboBox`
 JCheckBox mowingServiceCheckBox - if mowing was done. This has been created.
 JLabel mowingServiceCost - to display the total cost for mowing services.
@@ -111,7 +112,6 @@ JLabel mowingServiceCost - to display the total cost for mowing services.
 * **JLabel** - to display the total cost for leaf raking services. Call it `leafRakingCost`.
 * **JLabel** displays the total cost of all services. You need to create this. Call it `invoiceTotal`.
 * JButton, generateInvoicePreviewButton, to generate invoice preview. This has been created for you.
-
 
 Another JPanel, invoicePreviewPanel, containing the following components
 
@@ -132,7 +132,7 @@ Totals should be displayed as numbers in the JLabels with 2 decimal places. You 
 
 Currencies in the invoice should be displayed to two decimal places with a $ symbol, for example, $14.00. 
 
-Dates in the invoice should be displayed as MM-dd-YYYY, for example, May 30, 2017 would be "05-30-2017".  Look at `InvoiceWriter.createFileName` for an example of creating a formatted String from a date object.
+Dates in the invoice should be displayed as MM-dd-YYYY, for example, May 30, 2017 would be "05-30-2017".  Look at `InvoiceWriter.createFileName` for an example of creating a formatted String from a date object.  Google will tell you how to read a Date object from a JSpinner.
 
 On clicking the Invoice Preview button, use the methods in the `InvoiceGenerator` class to create a String, with the entire invoice. Display this in the JTextArea.  The user will be able to make edits to this text.
 
@@ -150,6 +150,6 @@ Use the `InvoiceWriter.createFileName` method to generate an appropriate invoice
 
 Use the `InvoiceWriter.writeToFile` method to write the invoice.
 
-**If you need to show a message dialog**, use the `showMessageDialog` method in GardenGUI. Why? otherwise your tests will time out and fail, because the test doesn't have a way to click on the buttons in the JOptionPanes. Instead, it replaces the showMessageDialog and getStringWithDialog methods with a testing version that doesn't actually show the dialog, but still returns expected information to your program.   If your tests are failing with timeout errors, check that you are showing dialogs with this method.
+**If you need to show a message dialog**, use the `showMessageDialog` method in GardenGUI. Why? Otherwise your tests will time out and fail, because the test doesn't have a way to click on the buttons in the JOptionPanes. Instead, it replaces the showMessageDialog and getStringWithDialog methods with a testing version that doesn't actually show the dialog, but still returns expected information to your program.   If your tests are failing with timeout errors, check that you are showing dialogs with this method.
 
 Take some screenshots of your application running and add to the **screenshots** directory in this project. 

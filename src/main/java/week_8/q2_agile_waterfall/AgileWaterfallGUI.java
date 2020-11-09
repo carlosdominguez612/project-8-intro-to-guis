@@ -1,14 +1,12 @@
 package week_8.q2_agile_waterfall;
 
-import com.intellij.uiDesigner.core.GridLayoutManager;
-
 import javax.swing.*;
-import java.awt.*;
 
 /**
  * See the Lab 8 Questions.md file for the instructions.
  * Don't forget to add screenshots of your program's GUI running.
- */
+ * Save the screenshots in the screenshots directory of this project.
+ * */
 
 public class AgileWaterfallGUI extends JFrame {
 
@@ -21,6 +19,7 @@ public class AgileWaterfallGUI extends JFrame {
     public final static String RECOMMENDATION_TEMPLATE = "%s could use %s";
 
     AgileWaterfallGUI() {
+        setTitle("Agile or Waterfall?");
         setContentPane(mainPanel);
         pack();
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);

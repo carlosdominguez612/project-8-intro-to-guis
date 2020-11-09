@@ -1,13 +1,11 @@
 package week_8.q1_blood_donor;
 
-import com.intellij.uiDesigner.core.GridLayoutManager;
-
 import javax.swing.*;
-import java.awt.*;
 
 /**
  * See the Lab 8 Questions.md file for the instructions.
  * Don't forget to add screenshots of your program's GUI running.
+ * Save the screenshots in the screenshots directory of this project.
  */
 
 
@@ -20,7 +18,8 @@ public class DonorGUI extends JFrame {
     private JPanel mainPanel;
 
     DonorGUI() {
-        this.setContentPane(mainPanel);
+        setTitle("Blood Donor Eligibility");
+        setContentPane(mainPanel);
         pack();
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         setVisible(true);
