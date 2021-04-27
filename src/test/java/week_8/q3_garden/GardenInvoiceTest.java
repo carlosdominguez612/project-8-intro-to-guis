@@ -138,48 +138,49 @@ public class GardenInvoiceTest {
         
         leafCB.setSelected(true);
         mowCB.setSelected(true);
-        
-        // Medium garden, all services
-        sizeCombo.setSelectedItem(GardenServiceData.gardenSizes[1]);
-        double total = (GardenServiceData.LEAF_RAKING + GardenServiceData.MOWING) * GardenServiceData.MEDIUM_PRICE_MULTIPLY;
-        assertTrue(invoiceTotal.getText().contains(toPrice(total)));
-        
+
+
         // Small garden, all services
         sizeCombo.setSelectedItem(GardenServiceData.gardenSizes[0]);
-        total = (GardenServiceData.LEAF_RAKING + GardenServiceData.MOWING);
-        assertTrue(invoiceTotal.getText().contains(toPrice(total)));
-        
+        double total = (GardenServiceData.LEAF_RAKING + GardenServiceData.MOWING);
+        assertTrue("Small garden, all services selected, total should be " + total, invoiceTotal.getText().contains(toPrice(total)));
+
+        // Medium garden, all services
+        sizeCombo.setSelectedItem(GardenServiceData.gardenSizes[1]);
+        total = (GardenServiceData.LEAF_RAKING + GardenServiceData.MOWING) * GardenServiceData.MEDIUM_PRICE_MULTIPLY;
+        assertTrue("Medium garden, all services selected, total should be " + total, invoiceTotal.getText().contains(toPrice(total)));
+
         // Large garden, all services
         sizeCombo.setSelectedItem(GardenServiceData.gardenSizes[2]);
         total = (GardenServiceData.LEAF_RAKING + GardenServiceData.MOWING) * GardenServiceData.LARGE_PRICE_MULTIPLY;
-        assertTrue(invoiceTotal.getText().contains(toPrice(total)));
+        assertTrue("Large garden, all services selected, total should be " + total, invoiceTotal.getText().contains(toPrice(total)));
         
         
         // Un-select leaves; currently at large
         leafCB.setSelected(false);
         total = (GardenServiceData.MOWING) * GardenServiceData.LARGE_PRICE_MULTIPLY;
-        assertTrue(invoiceTotal.getText().contains(toPrice(total)));
+        assertTrue("Large garden, mowing services selected, total should be " + total,  invoiceTotal.getText().contains(toPrice(total)));
         
         // Set to small
         sizeCombo.setSelectedItem(GardenServiceData.gardenSizes[0]);
         total = GardenServiceData.MOWING;
-        assertTrue(invoiceTotal.getText().contains(toPrice(total)));
+        assertTrue("Small garden, mowing services selected, total should be " + total, invoiceTotal.getText().contains(toPrice(total)));
         
         // Un-select mowing, select leaves ; currently at small
         leafCB.setSelected(true);
         mowCB.setSelected(false);
         total = GardenServiceData.LEAF_RAKING;
-        assertTrue(invoiceTotal.getText().contains(toPrice(total)));
+        assertTrue("Small garden, leaves selected, total should be " + total, invoiceTotal.getText().contains(toPrice(total)));
         
         // Set to medium
         sizeCombo.setSelectedItem(GardenServiceData.gardenSizes[1]);
         total = GardenServiceData.LEAF_RAKING * GardenServiceData.MEDIUM_PRICE_MULTIPLY;
-        assertTrue(invoiceTotal.getText().contains(toPrice(total)));
+        assertTrue("Medium garden, leaves selected, total should be " + total, invoiceTotal.getText().contains(toPrice(total)));
         
         // Set to large
         sizeCombo.setSelectedItem(GardenServiceData.gardenSizes[2]);
         total = GardenServiceData.LEAF_RAKING * GardenServiceData.LARGE_PRICE_MULTIPLY;
-        assertTrue(invoiceTotal.getText().contains(toPrice(total)));
+        assertTrue("Large garden, leaves selected, total should be " + total, invoiceTotal.getText().contains(toPrice(total)));
         
     }
     
@@ -199,13 +200,13 @@ public class GardenInvoiceTest {
         assertTrue(msg, validZeroValues.contains(invoiceTotal.getText()));
         
         sizeCombo.setSelectedItem(GardenServiceData.gardenSizes[1]);
-        assertTrue(msg, validZeroValues.contains(invoiceTotal.getText()));
+        assertTrue("When the garden size is set to medium and " + msg, validZeroValues.contains(invoiceTotal.getText()));
 
         sizeCombo.setSelectedItem(GardenServiceData.gardenSizes[0]);
-        assertTrue(msg, validZeroValues.contains(invoiceTotal.getText()));
+        assertTrue("When the garden size is set to small and " + msg, validZeroValues.contains(invoiceTotal.getText()));
 
         sizeCombo.setSelectedItem(GardenServiceData.gardenSizes[2]);
-        assertTrue(msg, validZeroValues.contains(invoiceTotal.getText()));
+        assertTrue("When the garden size is set to large and " + msg, validZeroValues.contains(invoiceTotal.getText()));
 
         // Check the leaf and mow total - also should be zero
 
