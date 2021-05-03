@@ -14,7 +14,7 @@ Screenshots on Windows: Press Windows Key + Shift + S to take a screenshot. Or u
 
 ### Problem 1: Blood Donor Eligibility
 
-To donate blood in the US, a donor must be at least 17, and weigh at least 110lbs. 
+To donate blood in the US, a donor must be at least 17, and weigh at least 110 lbs. 
 (You must also meet various other requirements, which we will ignore for this program).
 
 Add these components to DonorGUI.form. **Ensure that you use these exact names**.
@@ -24,7 +24,7 @@ Add these components to DonorGUI.form. **Ensure that you use these exact names**
 * JTextField `ageTextField`               For the user's age, in years   
 * JLabel `resultLabel`                    Will display if the user is eligible to be a blood donor or not  
 
-Note that there are three final Strings defined in DonorGUI.java. The autograder expects you to use these to generate text for the resultLabel.
+Note that there are three final Strings defined in DonorGUI.java. The autograder expects you to use these to generate text for the `resultLabel`.
 
 In DonorGUI, add an ActionListener to listen for click events on `checkEligibilityButton`. 
 In the listener's `actionPerformed` method, verify that the user has entered a positive number in both the `weightTextField` and `ageTextField` JTextFields.
@@ -104,7 +104,7 @@ A JPanel dataEntryPanel, containing the following components:
 
 * JTextField, customerNameTextField. This has been created for you.
 * JTextField, customerAddressTextField. This has been created for you.
-* JSpinner, serviceDateSpinner, to select date the garden service was done. This has been created and configured for you.
+* JSpinner, serviceDateSpinner, to select date the of the garden service. This has been created and configured for you.
 * **JComboBox** to select small, medium, large. Populate this from GardenServiceData's `size` array. Call it `gardenSizeComboBox`
 JCheckBox mowingServiceCheckBox - if mowing was done. This has been created.
 JLabel mowingServiceCost - to display the total cost for mowing services.
@@ -132,7 +132,41 @@ Totals should be displayed as numbers in the JLabels with 2 decimal places. You 
 
 Currencies in the invoice should be displayed to two decimal places with a $ symbol, for example, $14.00. 
 
-Dates in the invoice should be displayed as MM-dd-YYYY, for example, May 30, 2017 would be "05-30-2017".  Look at `InvoiceWriter.createFileName` for an example of creating a formatted String from a date object.  Google will tell you how to read a Date object from a JSpinner.
+### Example code that formats a number to 2 decimal places 
+
+```
+// This formatter formats numbers with exactly 2 decimal places, adding trailing zeros if needed
+DecimalFormat priceFormat = new DecimalFormat("#.00");  
+
+int price = 500;
+String formattedPrice = priceFormat.format(price);  // 500.00, adds trailing zeros 
+
+double anotherPrice = 4.5;
+String anotherFormattedPrice = priceFormat.format(anotherPrice);  // 4.50, adds trailing zeros if needed
+
+double andAnotherPrice = 4.55;
+String andAnotherFormattedPrice = priceFormat.format(andAnotherPrice);  // 4.55
+
+double andYetAnotherPrice = 4.555555;
+String andYetAnotherFormattedPrice = priceFormat.format(andYetAnotherPrice);  // 4.56, number is rounded 
+```
+
+
+Dates in the invoice should be displayed as MM-dd-YYYY, for example, May 30, 2017 would be "05-30-2017".  
+
+Google will tell you how to read a Date object from a JSpinner.
+
+Look at `InvoiceWriter.createFileName` for an example of creating a formatted String from a date object. Here's another example,
+
+```
+// A date object. In your program, you will need to read the Date object from the JSpinner.
+Date example = new Date();
+
+// An example formatter with a pattern.  What pattern will you need for this program?
+// two digit month, two digit day, 4 digit year, hour on 12-hour clock, minutes, am/pm
+SimpleDateFormat formatter = new SimpleDateFormat("MM-dd-yyyy hh:mm a");
+String formattedDate = formatter.format(example);  // e.g. 04-28-2021 06:05 PM
+```
 
 On clicking the Invoice Preview button, use the methods in the `InvoiceGenerator` class to create a String, with the entire invoice. Display this in the JTextArea.  The user will be able to make edits to this text.
 
