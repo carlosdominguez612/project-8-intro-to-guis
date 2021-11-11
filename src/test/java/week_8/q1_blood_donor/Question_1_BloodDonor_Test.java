@@ -54,19 +54,20 @@ public class Question_1_BloodDonor_Test {
     @Test(timeout=3000)
     public void testDonorGUIEligibleNotEligible() throws Exception {
     
-    
         // Not eligible
     
         checkInputCombos("16", "110", DonorGUI.NOT_ELIGIBLE);   // Too young
         checkInputCombos("16", "170", DonorGUI.NOT_ELIGIBLE);
-        checkInputCombos("16", "100", DonorGUI.NOT_ELIGIBLE);
+        checkInputCombos("16.999999", "170", DonorGUI.NOT_ELIGIBLE);
+        checkInputCombos("15", "100", DonorGUI.NOT_ELIGIBLE);
         checkInputCombos("0", "120", DonorGUI.NOT_ELIGIBLE);
     
-        checkInputCombos("20", "100", DonorGUI.NOT_ELIGIBLE);  // too light
+        checkInputCombos("20", "100", DonorGUI.NOT_ELIGIBLE);   // Too light
         checkInputCombos("17", "100", DonorGUI.NOT_ELIGIBLE);
         checkInputCombos("15", "100", DonorGUI.NOT_ELIGIBLE);
+        checkInputCombos("25", "109.99999", DonorGUI.NOT_ELIGIBLE);
         checkInputCombos("20", "0", DonorGUI.NOT_ELIGIBLE);
-    
+
     }
     
     @Test(timeout=3000)
@@ -87,7 +88,10 @@ public class Question_1_BloodDonor_Test {
     }
     
     private void checkInputCombos(String age, String weight, String expected) throws Exception {
-        
+
+        // reset the result label
+        resultLabel.setText("");
+
         ageText.setText(age);
         
         weightText.setText(weight);

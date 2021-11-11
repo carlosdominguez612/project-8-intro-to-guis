@@ -27,8 +27,8 @@ Add these components to DonorGUI.form. **Ensure that you use these exact names**
 Note that there are three final Strings defined in DonorGUI.java. The autograder expects you to use these to generate text for the `resultLabel`.
 
 In DonorGUI, add an ActionListener to listen for click events on `checkEligibilityButton`. 
-In the listener's `actionPerformed` method, verify that the user has entered a positive number in both the `weightTextField` and `ageTextField` JTextFields.
- 
+In the listener's `actionPerformed` method, verify that the user has entered a positive double number in both the `weightTextField` and `ageTextField` JTextFields.
+
 If either or both inputs are not valid (negative or not a number), the `resultLabel` JLabel should display the `INPUT_ERROR` text.
 
 If both weight and age are positive numbers, use the data entered to decide if the user is eligible to be a blood donor.
@@ -36,6 +36,8 @@ To be eligible, a person must be 17 or older, AND weigh 110 lbs or more.
 
 Display the `ELIGIBLE` text in the `resultLabel` JLabel if they are eligible.
 Display the `NOT_ELIGIBLE` text in the `resultLabel` JLabel if they are not eligible.
+
+Use the constants defined in the file to display messages in `resultLabel`.
 
 Do not show any dialog, message, or alert boxes. 
 

@@ -25,19 +25,19 @@ public class DonorGUI extends JFrame {
         setVisible(true);
 
         // TODO add a listener for the checkEligibilityButton
-        // This should verify that the user has entered a positive number
+        // This should verify that the user has entered a positive double number
         // in both the weightTextField and ageTextField JTextField
-        // If either or both are not valid, the resultLabel should
-        // display the INPUT_ERROR text.
+        // If either or both are not valid (nothing entered, or not a number),
+        // the resultLabel should display the INPUT_ERROR text.
 
-        // If both weight and age are positive numbers, use the data
+        // If both weight and age are positive double numbers, use the data
         // to decide if the user is eligible to be a blood donor.
         // To be eligible, a person must be 17 or older,
         // AND weigh 110 lbs or more.
 
-        // Display the ELIGIBLE text if they are eligible.
-        // Display the NOT_ELIGIBLE text if they are not eligible.
-        // *** Use the constants provided in this file to display the text ***
+        // Display the ELIGIBLE text in resultLabel if they are eligible.
+        // Display the NOT_ELIGIBLE text in resultLabel if they are not eligible.
+        // *** Use the constants provided in this file to display the text in resultLabel  ***
 
     }
 
