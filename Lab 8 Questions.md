@@ -82,10 +82,10 @@ You have been hired by a gardener to write a program to generate invoices. For t
 The gardener offers two services: mowing, and leaf raking.
 The price structure is based on the size of the garden. To keep it simple, gardens may be small, medium, or large.
 
-The prices for a small garden are mowing = $15 and leaf raking = $12 
+The prices for a small garden are mowing = $15.15 and leaf raking = $12.25
 
-The price for each service for a medium garden is 2x that of a small garden.  (So leaf raking in a medium garden is $24).   
-The price for each service for a large garden is 3x that of a small garden.  (So leaf raking in a large garden is $36). 
+The price for each service for a medium garden is 2x that of a small garden.  (So leaf raking in a medium garden is $24.50).   
+The price for each service for a large garden is 3x that of a small garden.  (So leaf raking in a large garden is $36.75). 
 
 The invoices need to have:
  

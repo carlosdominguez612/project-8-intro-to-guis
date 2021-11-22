@@ -51,10 +51,7 @@ public class GardenGUI extends JFrame {
         JOptionPane.showMessageDialog(this, message, title, type);
     }
 
-    // TODO use this method to show a 'enter new String' dialog. The text will be initialized to initialValue
-    String getStringWithDialog(String message, String initialValue) {
-        return JOptionPane.showInputDialog(this, message, initialValue);
-    }
+
 
     // You don't need to modify this method.
     private void configureDateSpinner() {
@@ -63,7 +60,7 @@ public class GardenGUI extends JFrame {
         SpinnerDateModel spinnerDateModel = new SpinnerDateModel(new Date(), new Date(0), new Date(30000000000000L), Calendar.DAY_OF_YEAR);
         serviceDateSpinner.setModel(spinnerDateModel);
         // Create a DateEditor to configure the way dates are displayed and edited
-        // Define format the dates will have
+        // Define format the dates will have - month, day, year
         JSpinner.DateEditor editor = new JSpinner.DateEditor(serviceDateSpinner, "MM-dd-yyyy");
         DateFormatter formatter = (DateFormatter) editor.getTextField().getFormatter();
         // Attempt to prevent invalid input

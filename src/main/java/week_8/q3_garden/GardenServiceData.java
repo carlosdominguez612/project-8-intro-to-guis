@@ -10,8 +10,8 @@ public class GardenServiceData {
     
     // Prices of services
     
-    static final double MOWING = 15;
-    static final double LEAF_RAKING = 12;
+    static final double MOWING = 15.15;
+    static final double LEAF_RAKING = 12.25;
     
     static final double MEDIUM_PRICE_MULTIPLY = 2;
     static final double LARGE_PRICE_MULTIPLY = 3;

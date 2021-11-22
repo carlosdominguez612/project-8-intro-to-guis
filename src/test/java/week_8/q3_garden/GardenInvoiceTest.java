@@ -40,12 +40,7 @@ public class GardenInvoiceTest {
         void showMessageDialog(String message, String title, int type) {
             wasMsgDialogCalled = true;
         }
-    
-        @Override
-        String getStringWithDialog(String message, String initialValue) {
-            return userText;
-        }
-    
+
     }
     
     
@@ -221,7 +216,7 @@ public class GardenInvoiceTest {
     @Test(timeout = 3000)
     public void testValidInvoiceCreation() {
         
-        // Invoice generation
+        // Set some values in the GUI
         
         leafCB.setSelected(true);
         mowCB.setSelected(true);
@@ -235,7 +230,9 @@ public class GardenInvoiceTest {
         
         SimpleDateFormat format = new SimpleDateFormat("MM-dd-yyyy");
         String dateString = format.format(new Date());
-        
+
+        // Generate invoice
+
         invoicePreview.doClick();
         
         // Assert JTextArea contains expected invoice
@@ -245,36 +242,21 @@ public class GardenInvoiceTest {
         map.put("ADDRESS", "123 Lyndale");
         map.put("DATE", dateString);
         map.put("GARDEN_SIZE", "Medium");
-        map.put("MOWING", "30.00");
-        map.put("LEAVES", "24.00");
-        map.put("TOTAL", "54.00");
+        map.put("MOWING", "30.30");
+        map.put("LEAVES", "24.50");
+        map.put("TOTAL", "54.80");
         
-        String invoiceTxt = InvoiceGenerator.generate(map);
-
-        HashMap<String, String> mapOneZero = new HashMap<>();
-        map.put("NAME", "Bob Ross");
-        map.put("ADDRESS", "123 Lyndale");
-        map.put("DATE", dateString);
-        map.put("GARDEN_SIZE", "Medium");
-        map.put("MOWING", "30.0");
-        map.put("LEAVES", "24.0");
-        map.put("TOTAL", "54.0");
-
-        String invoiceTxtOneZero = InvoiceGenerator.generate(mapOneZero);
+        String expectedInvoiceTxt = InvoiceGenerator.generate(map);
 
         String invoicePreviewAreaContents = gui.invoicePreviewTextArea.getText();
 
-        // Should either be invoiceTxt or invoiceTxtOneZero
-        boolean containsInvoice = invoicePreviewAreaContents.equals(invoiceTxt);
-        boolean containsInvoiceOneZero = invoicePreviewAreaContents.equals(invoiceTxtOneZero);
-
-        assertTrue("\"Check that the invoice follows the format requested. Check the date and numbers are in the right format. \n" +
+        assertEquals("\"Check that the invoice follows the format requested. Check the date and numbers are in the right format. \n" +
                         "For a customer named Bob Ross, address 123 Lyndale, on today's date, medium garden size, selected mowing and raking,\n" +
                         "The invoice is expected to be \n\n" +
-                        invoiceTxt +
+                        expectedInvoiceTxt +
                         "\n\nThe GUI is displaying \n\n" +
-                        invoicePreviewAreaContents,
-                containsInvoice || containsInvoiceOneZero );
+                        expectedInvoiceTxt,
+                        invoicePreviewAreaContents);
     }
     
     
