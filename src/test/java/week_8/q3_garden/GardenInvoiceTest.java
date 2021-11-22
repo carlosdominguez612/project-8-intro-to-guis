@@ -31,9 +31,9 @@ public class GardenInvoiceTest {
         private boolean wasMsgDialogCalled = false;
         
         boolean getMessageDialogWasCalled() {
-            boolean returnVal = wasMsgDialogCalled;
+            boolean dialogCalled = wasMsgDialogCalled;
             wasMsgDialogCalled = false;
-            return returnVal;
+            return dialogCalled;
         }
         
         @Override
@@ -103,7 +103,7 @@ public class GardenInvoiceTest {
     
     @Test(timeout = 3000)
     public void testJComboBoxConfiguredCorrectly() {
-        String msg ="Add 3 options to the JComboBox, small, medium and large, in that order. " +
+        String msg ="Add 3 options to the JComboBox, \"small\", \"medium\" and \"large\", in that order. " +
                 "Use the array in GardenServiceData as the source of data.";
         
         assertEquals(msg, GardenServiceData.gardenSizes.length, sizeCombo.getItemCount());
