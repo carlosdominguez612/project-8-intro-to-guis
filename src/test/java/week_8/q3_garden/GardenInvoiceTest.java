@@ -218,7 +218,7 @@ public class GardenInvoiceTest {
     }
     
     
-    @Test
+    @Test(timeout = 3000)
     public void testValidInvoiceCreation() {
         
         // Invoice generation
@@ -250,9 +250,31 @@ public class GardenInvoiceTest {
         map.put("TOTAL", "54.00");
         
         String invoiceTxt = InvoiceGenerator.generate(map);
-        
-        assertEquals("Check that the invoice follows the format requested. Check the date and numbers are in the right format. " +
-                "Click the  <Click to see difference> link to see what is different.", invoiceTxt, gui.invoicePreviewTextArea.getText());
+
+        HashMap<String, String> mapOneZero = new HashMap<>();
+        map.put("NAME", "Bob Ross");
+        map.put("ADDRESS", "123 Lyndale");
+        map.put("DATE", dateString);
+        map.put("GARDEN_SIZE", "Medium");
+        map.put("MOWING", "30.0");
+        map.put("LEAVES", "24.0");
+        map.put("TOTAL", "54.0");
+
+        String invoiceTxtOneZero = InvoiceGenerator.generate(mapOneZero);
+
+        String invoicePreviewAreaContents = gui.invoicePreviewTextArea.getText();
+
+        // Should either be invoiceTxt or invoiceTxtOneZero
+        boolean containsInvoice = invoicePreviewAreaContents.equals(invoiceTxt);
+        boolean containsInvoiceOneZero = invoicePreviewAreaContents.equals(invoiceTxtOneZero);
+
+        assertTrue("\"Check that the invoice follows the format requested. Check the date and numbers are in the right format. \n" +
+                        "For a customer named Bob Ross, address 123 Lyndale, on today's date, medium garden size, selected mowing and raking,\n" +
+                        "The invoice is expected to be \n\n" +
+                        invoiceTxt +
+                        "\n\nThe GUI is displaying \n\n" +
+                        invoicePreviewAreaContents,
+                containsInvoice || containsInvoiceOneZero );
     }
     
     
@@ -266,23 +288,29 @@ public class GardenInvoiceTest {
         invoicePreview.doClick();
         
         // Assert error dialog is shown
-        assertTrue("If no services are selected, show an error dialog when the generateInvoicePreviewButton is clicked. Use the method provided in GardenGUI", gui.getMessageDialogWasCalled());
-        assertEquals("If no services are selected, clear the invoice preview. There should be no text in the invoicePreviewTextArea", "", gui.invoicePreviewTextArea.getText().trim());
+        assertTrue("If no services are selected, show an error dialog when the generateInvoicePreviewButton is clicked. " +
+                "\nUse the method provided in GardenGUI", gui.getMessageDialogWasCalled());
+        assertEquals("If no services are selected, clear the invoice preview. There should be no text in the invoicePreviewTextArea",
+                "", gui.invoicePreviewTextArea.getText().trim());
         
         customerName.setText("Test");
         customerAddress.setText("");
         invoicePreview.doClick();
         
-        assertTrue("If no customer address is provided, show an error dialog when the generateInvoicePreviewButton is clicked. Use the method provided in GardenGUI", gui.getMessageDialogWasCalled());
-        assertEquals("If no customer address is provided, clear the invoice preview. There should be no text in the invoicePreviewTextArea", "", gui.invoicePreviewTextArea.getText().trim());
+        assertTrue("If no customer address is provided, show an error dialog when the generateInvoicePreviewButton is clicked. " +
+                "\nUse the method provided in GardenGUI", gui.getMessageDialogWasCalled());
+        assertEquals("If no customer address is provided, clear the invoice preview. There should be no text in the invoicePreviewTextArea",
+                "", gui.invoicePreviewTextArea.getText().trim());
         
         
         customerName.setText("");
         customerAddress.setText("Test");
         invoicePreview.doClick();
         
-        assertTrue("If no customer name is provided, show an error dialog when the generateInvoicePreviewButton is clicked. Use the method provided in GardenGUI", gui.getMessageDialogWasCalled());
-        assertEquals("If no customer name is provided, clear the invoice preview. There should be no text in the invoicePreviewTextArea", "", gui.invoicePreviewTextArea.getText().trim());
+        assertTrue("If no customer name is provided, show an error dialog when the generateInvoicePreviewButton is clicked. " +
+                "\nUse the method provided in GardenGUI", gui.getMessageDialogWasCalled());
+        assertEquals("If no customer name is provided, clear the invoice preview. There should be no text in the invoicePreviewTextArea",
+                "", gui.invoicePreviewTextArea.getText().trim());
     }
     
     
@@ -365,7 +393,7 @@ public class GardenInvoiceTest {
         
     }
     
-    @Test
+    @Test(timeout = 3000)
     public void testHasScreenshots() {
         fail("Take some screenshots of your GUI and add them to the screenshots directory. " +
                 "\nThis test will always fail and will be graded manually.");

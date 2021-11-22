@@ -170,7 +170,7 @@ SimpleDateFormat formatter = new SimpleDateFormat("MM-dd-yyyy hh:mm a");
 String formattedDate = formatter.format(example);  // e.g. 04-28-2021 06:05 PM
 ```
 
-On clicking the Invoice Preview button, use the methods in the `InvoiceGenerator` class to create a String, with the entire invoice. Display this in the JTextArea.  The user will be able to make edits to this text.
+On clicking the Invoice Preview button, use the methods in the `InvoiceGenerator` class to create a String, with the entire invoice. Display this in the JTextArea.  The user will be able to make edits to the text in the `invoicePreviewTextArea` JTextArea.
 
 If the user does not select any services, and clicks the `invoicePreview` button, show a message dialog using the `showMessageDialog` method. Clear the `invoicePreviewTextArea`.
 

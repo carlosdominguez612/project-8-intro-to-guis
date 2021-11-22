@@ -8,8 +8,8 @@ import java.util.Map;
 import static junit.framework.TestCase.assertEquals;
 
 /**
- * Created by clara on 11/13/19.
- * These tests should pass already. They are not part of your grade.
+ * These tests should pass already. They test methods in the InvoiceGenerator class.
+ * They are not part of your grade.
  */
 
 public class InvoiceTest {
@@ -52,14 +52,13 @@ public class InvoiceTest {
     
     
     @Test(timeout = 3000)
-    public void removeBannedCharacters() throws Exception {
+    public void removeBannedCharacters() {
         
         assertEquals(InvoiceWriter.removeBannedCharacters("Nenê"), "Nen");
-        assertEquals(InvoiceWriter.removeBannedCharacters("Teller"), "Teller");
+        assertEquals(InvoiceWriter.removeBannedCharacters("Example"), "Example");
         assertEquals(InvoiceWriter.removeBannedCharacters("Lady Gaga"), "LadyGaga");
         assertEquals(InvoiceWriter.removeBannedCharacters("Beyoncé Giselle Knowles-Carter"), "BeyoncGiselleKnowlesCarter");
         assertEquals(InvoiceWriter.removeBannedCharacters("Jacqueline Kennedy Onassis"), "JacquelineKennedyOnassis");
-        assertEquals(InvoiceWriter.removeBannedCharacters("Rosie O'Donnell"), "RosieODonnell");
         
         assertEquals(InvoiceWriter.removeBannedCharacters("Rihanna6"), "Rihanna");
         assertEquals(InvoiceWriter.removeBannedCharacters("Rih^anna6"), "Rihanna");
