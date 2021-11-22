@@ -25,9 +25,7 @@ public class GardenInvoiceTest {
 
     // Mock methods to override the behavior of dialogs. Otherwise test will hang waiting for click in dialog.
     private class GardenGuiWithNoDialogs extends GardenGUI {
-        
-        String userText;   // set this before a dialog is expected to be shown
-        
+
         private boolean wasMsgDialogCalled = false;
         
         boolean getMessageDialogWasCalled() {
@@ -254,9 +252,9 @@ public class GardenInvoiceTest {
                         "For a customer named Bob Ross, address 123 Lyndale, on today's date, medium garden size, selected mowing and raking,\n" +
                         "The invoice is expected to be \n\n" +
                         expectedInvoiceTxt +
-                        "\n\nThe GUI is displaying \n\n" +
-                        expectedInvoiceTxt,
-                        invoicePreviewAreaContents);
+                        "\n\nThe GUI is displaying \n\n",
+                expectedInvoiceTxt,
+                invoicePreviewAreaContents);
     }
     
     
