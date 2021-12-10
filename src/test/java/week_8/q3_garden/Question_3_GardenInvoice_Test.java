@@ -19,7 +19,7 @@ import static junit.framework.TestCase.fail;
 import static test_utils.FileUtils.fileContentsSameAsString;
 
 
-public class GardenInvoiceTest {
+public class Question_3_GardenInvoice_Test {
 
     List<String> validZeroValues = List.of("0.00", "0.0", "$0.00", "$0.0");
 

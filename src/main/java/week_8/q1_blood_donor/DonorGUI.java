@@ -24,7 +24,7 @@ public class DonorGUI extends JFrame {
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         setVisible(true);
 
-        // TODO add a listener for the checkEligibilityButton
+        // TODO add a listener for your new checkEligibilityButton.
         // This should verify that the user has entered a positive double number
         // in both the weightTextField and ageTextField JTextField
         // If either or both are not valid (nothing entered, or not a number),
@@ -37,7 +37,9 @@ public class DonorGUI extends JFrame {
 
         // Display the ELIGIBLE text in resultLabel if they are eligible.
         // Display the NOT_ELIGIBLE text in resultLabel if they are not eligible.
-        // *** Use the constants provided in this file to display the text in resultLabel  ***
+
+        // Use the constants ELIGIBLE, NOT_ELIGIBLE, and INPUT_ERROR, provided in this file,
+        // to display the text in resultLabel.
 
     }
 

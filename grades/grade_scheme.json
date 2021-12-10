@@ -15,7 +15,7 @@
     {
       "question" : 3,
       "java_file": "q3_garden.GardenProgram",
-      "test_files": ["week_8.q3_garden.GardenInvoiceTest"],
+      "test_files": ["week_8.q3_garden.Question_3_GardenInvoice_Test"],
       "points": 10
     }
   ]

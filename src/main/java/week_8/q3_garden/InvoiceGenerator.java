@@ -23,26 +23,24 @@ public class InvoiceGenerator {
     static final String TOTAL = "TOTAL";
 
 
-    // Multi-line text block, which preserves the line breaks. Note the triple quotes.
-    private static String invoiceTemplate = """
-    ************ Garden Services Invoice ************
-    
-    &{GARDENER_CONTACT}
-    
-    Customer Name: &{NAME}
-    Address of garden: &{ADDRESS}
-   
-    Date of service: &{DATE}
-    Size of garden: &{GARDEN_SIZE}
-   
-    Lawn mowing service charge: $ &{MOWING}
-    Leaf raking service charge: $ &{LEAVES}
-    
-    Total: $ &{TOTAL}
-    
-    Please send payment to the address above.
-    Thank you for your business.
-    """;
+    private static String invoiceTemplate =
+            "************ Garden Services Invoice ************" +
+                    "\n" +
+                    "\n&{GARDENER_CONTACT}" +
+                    "\n" +
+                    "\nCustomer Name: &{NAME}" +
+                    "\nAddress of garden: &{ADDRESS}" +
+                    "\n" +
+                    "\nDate of service: &{DATE}" +
+                    "\nSize of garden: &{GARDEN_SIZE}" +
+                    "\n" +
+                    "\nLawn mowing service charge: $ &{MOWING}" +
+                    "\nLeaf raking service charge: $ &{LEAVES}" +
+                    "\n" +
+                    "\nTotal: $ &{TOTAL}" +
+                    "\n" +
+                    "\nPlease send payment to the address above." +
+                    "\nThank you for your business.";
 
 
     public static String generate(Map<String, String> invoiceData) {

@@ -47,7 +47,10 @@ public class InvoiceTest {
         
         String out = InvoiceGenerator.generate(map);
         
-        assertEquals(expectedOut.trim(), out.trim());
+        assertEquals("InvoiceGenerator should generate an invoice using the template and hashmap provided. " +
+                        "Click the 'Click to see difference' link to see what is different. " +
+                        "You do not need to modify InvoiceGenerator.java for this lab."
+                , expectedOut.trim(), out.trim());
     }
     
     
