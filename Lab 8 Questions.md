@@ -14,8 +14,9 @@ Screenshots on Windows: Press Windows Key + Shift + S to take a screenshot. Or u
 
 ### Problem 1: Blood Donor Eligibility
 
-To donate blood in the US, a donor must be at least 17, and weigh at least 110 lbs. 
-(You must also meet various other requirements, which we will ignore for this program).
+To donate blood in the US, a donor must be at least 17 years old, and weigh at least 110 lbs.  
+Note that ages, and weights, are double quantities. 
+(A donor must also meet various other requirements, which we will ignore for this program).
 
 Add these components to DonorGUI.form. **Ensure that you use these exact names**.
  
@@ -27,7 +28,7 @@ Add these components to DonorGUI.form. **Ensure that you use these exact names**
 Note that there are three final Strings defined in DonorGUI.java. The autograder expects you to use these to generate text for the `resultLabel`.
 
 In DonorGUI, add an ActionListener to listen for click events on `checkEligibilityButton`. 
-In the listener's `actionPerformed` method, verify that the user has entered a positive double number in both the `weightTextField` and `ageTextField` JTextFields.
+In the listener's `actionPerformed` method, verify that the user has entered a positive **double** number in both the `weightTextField` and `ageTextField` JTextFields.
 
 If either or both inputs are not valid (negative or not a number), the `resultLabel` JLabel should display the `INPUT_ERROR` text.
 
@@ -130,9 +131,10 @@ If a service is not selected, the GUI should show "0.00" for the cost for that s
 
 If no services are selected, the GUI should show "0.00" for the total cost. 
 
-Totals should be displayed as numbers in the JLabels with 2 decimal places. You may add a $ or other currency symbol if desired. So "$14.00" and "14.00" are both acceptable in the GUI. 
+Totals should be displayed as numbers in the JLabel components with 2 decimal places. You may add a $ or other currency symbol if desired. 
+For example, a price like "$12.25" or "12.25" are both acceptable in the GUI. 
 
-Currencies in the invoice should be displayed to two decimal places with a $ symbol, for example, $14.00. 
+Currencies in the invoice should be displayed to two decimal places with a $ symbol, for example, $12.25. 
 
 ### Example code that formats a number to 2 decimal places 
 
