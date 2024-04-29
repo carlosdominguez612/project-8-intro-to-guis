@@ -41,6 +41,8 @@ public class DonorGUI extends JFrame {
         // Use the constants ELIGIBLE, NOT_ELIGIBLE, and INPUT_ERROR, provided in this file,
         // to display the text in resultLabel.
 
+        // Do not use an JOptionPane dialog.
+
     }
 
 }
