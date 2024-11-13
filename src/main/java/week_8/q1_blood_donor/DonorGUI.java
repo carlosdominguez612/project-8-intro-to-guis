@@ -30,26 +30,8 @@ public class DonorGUI extends JFrame {
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         setVisible(true);
 
+        // Constructor initializer
         configureEventHandlers();
-
-
-        // This should verify that the user has entered a positive double number
-        // in both the weightTextField and ageTextField JTextField
-        // If either or both are not valid (nothing entered, or not a number),
-        // the resultLabel should display the INPUT_ERROR text.
-
-        // If both weight and age are positive double numbers, use the data
-        // to decide if the user is eligible to be a blood donor.
-        // To be eligible, a person must be 17 or older,
-        // AND weigh 110 lbs or more.
-
-        // Display the ELIGIBLE text in resultLabel if they are eligible.
-        // Display the NOT_ELIGIBLE text in resultLabel if they are not eligible.
-
-        // Use the constants ELIGIBLE, NOT_ELIGIBLE, and INPUT_ERROR, provided in this file,
-        // to display the text in resultLabel.
-
-        // Do not use an JOptionPane dialog.
 
     }
     private void configureEventHandlers() {
@@ -61,15 +43,28 @@ public class DonorGUI extends JFrame {
                     double age = Double.parseDouble(ageTextField.getText());
                     double weight = Double.parseDouble(weightTextField.getText());
 
+                    // This should verify that the user has entered a positive double number
+                    // in both the weightTextField and ageTextField JTextField
                     if (age < 0 || weight < 0) {
+                        // If not a positive number
                         resultLabel.setText(INPUT_ERROR);
+
+                        // If both weight and age are positive double numbers, use the data
+                        // to decide if the user is eligible to be a blood donor.
+                        // To be eligible, a person must be 17 or older.
+                        // AND weigh 110 lbs or more.
                     } else if (age >= 17 && weight >= 110) {
+                        // Display the ELIGIBLE text in resultLabel if they are eligible.
                         resultLabel.setText(ELIGIBLE);
+
                     } else {
+                        // Display the NOT_ELIGIBLE text in resultLabel if they are not eligible.
                         resultLabel.setText(NOT_ELIGIBLE);
                     }
 
                 } catch (NumberFormatException ex) {
+                    // If either or both are not valid (nothing entered, or not a number),
+                    // the resultLabel should display the INPUT_ERROR text.
                     resultLabel.setText(INPUT_ERROR);
                 }
             }
