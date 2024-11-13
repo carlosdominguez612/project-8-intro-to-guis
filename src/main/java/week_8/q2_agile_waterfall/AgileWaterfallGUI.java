@@ -39,10 +39,7 @@ public class AgileWaterfallGUI extends JFrame {
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         setVisible(true);
 
-        //TODO any GUI configuration needed
-        //TODO add event handler to read the data entered, and selections made,
-        //TODO recommend a methodology, display in JLabel.
-        // Use the recommendationTemplate to display a String like "Android App should use Agile"
+        // Constructor initializer
         configureEventHandlers();
 
     }
@@ -74,46 +71,6 @@ public class AgileWaterfallGUI extends JFrame {
                 updateSliderOnly();
             }
         });
-//
-//        // Change event on Deadlines checkbox
-//        firmDeadlines.addChangeListener(new ChangeListener() {
-//            @Override
-//            public void stateChanged(ChangeEvent e) {
-//                updateRecommendation();
-//            }
-//        });
-//
-//        // Change event on Experience All Phases checkbox
-//        experienceAllPhases.addChangeListener(new ChangeListener() {
-//            @Override
-//            public void stateChanged(ChangeEvent e) {
-//                updateRecommendation();
-//            }
-//        });
-//
-//        // Change event on Quality Control checkbox
-//        qualityControl.addChangeListener(new ChangeListener() {
-//            @Override
-//            public void stateChanged(ChangeEvent e) {
-//
-//            }
-//        });
-//
-//        // Change event on Early Integration checkbox
-//        earlyIntegration.addChangeListener(new ChangeListener() {
-//            @Override
-//            public void stateChanged(ChangeEvent e) {
-//                updateRecommendation();
-//            }
-//        });
-//
-//        // Change event on Early Working Models checkbox
-//        earlyWorkingModels.addChangeListener(new ChangeListener() {
-//            @Override
-//            public void stateChanged(ChangeEvent e) {
-//                updateRecommendation();
-//            }
-//        });
 
         // Listener is checking if user selects the button
         recommendMethodology.addActionListener(new ActionListener() {
@@ -131,6 +88,7 @@ public class AgileWaterfallGUI extends JFrame {
 
 
     private void updateRecommendation() {
+        // Getting all the values that the user entered
         String projectName = this.projectName.getText();
         int peopleOnTeamValue = peopleOnTeam.getValue();
         boolean firmDeadlinesValue = firmDeadlines.isSelected();
@@ -144,14 +102,17 @@ public class AgileWaterfallGUI extends JFrame {
         // Storing return String value in String methodology variable
         String methodology = agileOrWaterfall(peopleOnTeamValue, firmDeadlinesValue,
                 experienceAllPhasesValue, qualityControlValue, earlyIntegrationValue, earlyWorkingModelsValue);
+
         // Use variable that stored method String return.
-
         recommendation.setText(String.format(RECOMMENDATION_TEMPLATE, projectName,methodology));
-        //System.out.println(projectName + " could use " + AGILE);
-
 
     }
 
+    // public static agileOrWaterfall method.
+    // the 6 parameters in the same order given as the calling method.
+    // method returns a String - one of the three Strings AGILE, WATERFALL or EITHER.
+    // For example, if your method determines that Agile is best, write a statement like
+    //      return AGILE;  // return the value in the AGILE constant
     public static String agileOrWaterfall(int numberOfProgrammers, boolean deadlinesSchedule, boolean experience,
                                           boolean qualityControl, boolean earlyIntegration, boolean earlyModels) {
         // initializing local variables
