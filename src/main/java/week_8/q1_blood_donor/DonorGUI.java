@@ -1,6 +1,8 @@
 package week_8.q1_blood_donor;
 
 import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 /**
  * See the Lab 8 Questions.md file for the instructions.
@@ -16,6 +18,10 @@ public class DonorGUI extends JFrame {
     public static final String INPUT_ERROR = "Error - enter positive numbers";
 
     private JPanel mainPanel;
+    private JButton checkEligibilityButton;
+    private JTextField ageTextField;
+    private JTextField weightTextField;
+    private JLabel resultLabel;
 
     DonorGUI() {
         setTitle("Blood Donor Eligibility");
@@ -24,7 +30,9 @@ public class DonorGUI extends JFrame {
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         setVisible(true);
 
-        // TODO add a listener for your new checkEligibilityButton.
+        configureEventHandlers();
+
+
         // This should verify that the user has entered a positive double number
         // in both the weightTextField and ageTextField JTextField
         // If either or both are not valid (nothing entered, or not a number),
@@ -42,6 +50,30 @@ public class DonorGUI extends JFrame {
         // to display the text in resultLabel.
 
         // Do not use an JOptionPane dialog.
+
+    }
+    private void configureEventHandlers() {
+        // listener for your new checkEligibilityButton.
+        checkEligibilityButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                try {
+                    double age = Double.parseDouble(ageTextField.getText());
+                    double weight = Double.parseDouble(weightTextField.getText());
+
+                    if (age < 0 || weight < 0) {
+                        resultLabel.setText(INPUT_ERROR);
+                    } else if (age >= 17 && weight >= 110) {
+                        resultLabel.setText(ELIGIBLE);
+                    } else {
+                        resultLabel.setText(NOT_ELIGIBLE);
+                    }
+
+                } catch (NumberFormatException ex) {
+                    resultLabel.setText(INPUT_ERROR);
+                }
+            }
+        });
 
     }
 
