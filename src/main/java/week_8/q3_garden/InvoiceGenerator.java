@@ -45,7 +45,6 @@ public class InvoiceGenerator {
 
     public static String generate(Map<String, String> invoiceData) {
 
-        // TODO you don't need to modify this method, but you will need to call it.
         //  In GardenGUI, create a HashMap with invoice data, using the keys and values described above,
         //  and call this method to generate the invoice String.
 
@@ -54,7 +53,7 @@ public class InvoiceGenerator {
         
         // Create a String Substitutor with the HashMap
         // The HashMap keys will be used to look for placeholders in the invoice template
-        // When a placeholder, eg. ${LEAVES} is found in the template, it will be replaces
+        // When a placeholder, eg. ${LEAVES} is found in the template, it will be replaced
         // with the value for the LEAVES key in the HashMap.
         StrSubstitutor sub = new StrSubstitutor(invoiceData);
 

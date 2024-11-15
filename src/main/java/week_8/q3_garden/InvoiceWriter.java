@@ -86,8 +86,6 @@ public class InvoiceWriter {
     
     public static boolean writeToFile(String filename, String text) {
 
-        // TODO you don't need to modify this method, but you will need to call it.
-
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(new File(INVOICE_DIRECTORY, filename)))) {
             writer.write(text);
         } catch (IOException e) {
