@@ -111,7 +111,7 @@ public class GardenGUI extends JFrame {
 
                     // Create a new filename using the createFileName() method.
                     Date now = new Date();
-                    String customerName = invoicePreviewTextArea.getText();
+                    String customerName = customerNameTextField.getText();
                     String fileName = InvoiceWriter.createFileName(customerName, now);
 
                     // Writing to new file invoice text to new filename
