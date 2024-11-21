@@ -120,7 +120,6 @@ public class GardenGUI extends JFrame {
             }
         });
 
-
     }
 
 
