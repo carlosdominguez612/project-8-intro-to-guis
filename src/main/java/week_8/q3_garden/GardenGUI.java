@@ -115,7 +115,7 @@ public class GardenGUI extends JFrame {
                     String fileName = InvoiceWriter.createFileName(customerName, now);
 
                     // Writing to new file invoice text to new filename
-                    InvoiceWriter.writeToFile(saveToFile, fileName);
+                    InvoiceWriter.writeToFile(fileName, saveToFile);
                 }
             }
         });
