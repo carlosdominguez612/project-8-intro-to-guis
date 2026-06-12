@@ -16,22 +16,28 @@ public class DonorGUI extends JFrame {
     public static final String ELIGIBLE = "Eligible!";
     public static final String NOT_ELIGIBLE = "Sorry, not eligible.";
     public static final String INPUT_ERROR = "Error - enter positive numbers";
+    public static final String WEIGHT_TEXT = "Enter Weight Here";
+    public static final String AGE_TEXT = "Enter Age Here";
 
     private JPanel mainPanel;
     private JButton checkEligibilityButton;
     private JTextField ageTextField;
     private JTextField weightTextField;
     private JLabel resultLabel;
+    private JLabel ageLabel;
+    private JLabel weightLabel;
 
     DonorGUI() {
         setTitle("Blood Donor Eligibility");
         setContentPane(mainPanel);
-        pack();
+        setSize(350, 200);
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-        setVisible(true);
-
+        //resultLabel.setVisible(true);
+        ageLabel.setText(AGE_TEXT);
+        weightLabel.setText(WEIGHT_TEXT);
         // Constructor initializer
         configureEventHandlers();
+        setVisible(true);
 
     }
     private void configureEventHandlers() {
@@ -39,6 +45,7 @@ public class DonorGUI extends JFrame {
         checkEligibilityButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+
                 try {
                     double age = Double.parseDouble(ageTextField.getText());
                     double weight = Double.parseDouble(weightTextField.getText());
@@ -67,6 +74,8 @@ public class DonorGUI extends JFrame {
                     // the resultLabel should display the INPUT_ERROR text.
                     resultLabel.setText(INPUT_ERROR);
                 }
+                //System.out.println("Age text: '" + ageTextField.getText() + "'");
+                //System.out.println("Weight text: '" + weightTextField.getText() + "'");
             }
         });
 
